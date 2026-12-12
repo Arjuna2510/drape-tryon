@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drape — See it on you, sized right</title>
+<meta name="description" content="Drape pairs Clothsy AI virtual try-on with honest fit guidance, so shoppers buy the right size the first time and small sellers stop paying for returns.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">D</span> Drape</div>
+  <nav>
+    <a href="#shop">Shop</a><a href="#fit">Fit profile</a><a href="#lookbook">Lookbook <span id="lookCount" class="pill">0</span></a>
+  </nav>
+  <button id="sellerToggle" class="ghost" aria-pressed="false">Seller view</button>
+</header>
+
+<section class="hero">
+  <div>
+    <p class="eyebrow">Virtual fitting room for small fashion sellers</p>
+    <h1>See it on you.<br>Sized right, first time.</h1>
+    <p class="lede">Online fashion is guesswork: shoppers can't tell how a piece will look on them, and sellers absorb the returns. Drape puts a <strong>Clothsy AI try-on</strong> on every product, then adds the part a picture can't show — <strong>which size to actually order</strong>, from your measurements and each garment's real dimensions.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#shop">Try the fitting room</a>
+      <a class="btn" href="#fit">Set my fit profile</a>
+    </div>
+    <ul class="hero-stats">
+      <li><strong>~30%</strong><span>of online clothing orders come back</span></li>
+      <li><strong>2 taps</strong><span>photo in, try-on out</span></li>
+      <li><strong>1 size</strong><span>recommended, with a reason</span></li>
+    </ul>
+  </div>
+  <div class="hero-card">
+    <img src="images/linen-dress.jpg" alt="Terracotta linen midi dress on a hanger">
+    <div class="hero-card-body">
+      <div><strong>Terracotta Linen Dress</strong><span id="heroFit">Set your fit profile for a size call</span></div>
+      <span class="price">$58</span>
+    </div>
+  </div>
+</section>
+
+<section id="fit" class="panel">
+  <h2>Your fit profile</h2>
+  <p class="muted">Stored only in your browser. Drape uses it to call a size for every garment below — no account, no upload.</p>
+  <form id="fitForm" class="fit-grid">
+    <label>Height (cm)<input type="number" id="fHeight" min="130" max="210" placeholder="165"></label>
+    <label>Weight (kg)<input type="number" id="fWeight" min="35" max="160" placeholder="58"></label>
+    <label>Usual size
+      <select id="fUsual"><option value="">—</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+    </label>
+    <label>Preferred fit
+      <select id="fPref"><option value="regular">Regular</option><option value="slim">Slim / tailored</option><option value="relaxed">Relaxed / oversized</option></select>
+    </label>
+    <button class="btn primary" type="submit">Save &amp; size me</button>
+  </form>
+  <p id="fitSummary" class="fit-summary" role="status"></p>
+</section>
+
+<section id="shop">
+  <div class="shop-head">
+    <h2>The rail</h2>
+    <div class="filters" role="tablist" aria-label="Filter garments">
+      <button data-filter="all" class="chip active">All</button>
+      <button data-filter="top" class="chip">Tops</button>
+      <button data-filter="dress" class="chip">Dresses</button>
+      <button data-filter="outer" class="chip">Outerwear</button>
+      <button data-filter="bottom" class="chip">Bottoms</button>
+    </div>
+  </div>
+  <div id="grid" class="grid"></div>
+</section>
+
+<section id="lookbook" class="panel">
+  <h2>Lookbook</h2>
+  <p class="muted">Save pieces you tried on, compare them side by side, and copy a share-ready summary for a friend or your seller.</p>
+  <div id="lookItems" class="look-grid"></div>
+  <p id="lookEmpty" class="muted">Nothing saved yet — tap “Save look” on any piece.</p>
+  <div class="look-actions">
+    <button id="copyLook" class="btn">Copy lookbook summary</button>
+    <span id="lookTotal" class="muted"></span>
+  </div>
+</section>
+
+<section class="panel how">
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Pick a piece.</strong> Every product carries a Clothsy AI “Try it on” button.</li>
+    <li><strong>Add your photo.</strong> Clothsy asks for consent first, generates your try-on, and shows a before/after slider.</li>
+    <li><strong>Get the size call.</strong> Drape compares your fit profile with the garment's measured dimensions and recommends one size, with the reason in plain words.</li>
+    <li><strong>Save the look.</strong> Keep tried pieces in your lookbook instead of a camera roll full of screenshots.</li>
+  </ol>
+  <p class="muted small">Try-on images are AI-generated previews, not a guarantee of fit. Your photo is processed by Clothsy AI under its shopper privacy notice; Drape itself stores nothing on a server. Adults only — only use a photo of yourself, with consent.</p>
+</section>
+
+<footer>
+  <span>Drape — built for HackTheFashion Global'26 with the Clothsy AI try-on API.</span>
+  <span id="keyStatus" class="muted"></span>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
