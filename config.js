@@ -5,7 +5,7 @@
 // works on the allowed domains and only on this site's product images.
 // Never put a secret API key in this file.
 window.DRAPE_CONFIG = {
-  clothsyWidgetKey: "clothsy_pub_REPLACE_ME",
+  clothsyWidgetKey: "clothsy_pub_5VqyVH1HdOmyDdRT7jTJOvsFlt30vumFfEfXvmyTVww",
   storeName: "Drape Studio",
   currency: "USD"
 };
